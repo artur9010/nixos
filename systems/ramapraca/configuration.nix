@@ -20,6 +20,8 @@
 
   nixpkgs.config.allowUnfree = true; # allow unfree packages
   hardware.enableRedistributableFirmware = true; # allow unfree firmware
+  # nixos-hardware sets amdgpu.dcdebugmask=0x10 (disable PSR) by default; testing without it
+  hardware.amdgpu.dcDebugMask.disablePsr = false;
   nix.settings.trusted-users = [
     "root"
     "@wheel"
