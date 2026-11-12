@@ -53,7 +53,7 @@
     # k8s tools
     kubectl
     kubernetes-helm
-    awscli
+    awscli2 # awscli (v1) broken: pinned botocore/s3transfer mismatch (nixpkgs 2026-10-23)
     sops
     kubectl-ktop
   ];

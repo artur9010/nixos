@@ -14,6 +14,7 @@
     ./locale.nix
     ./gaming.nix
     ./dev.nix
+    ./teamclaude.nix
     ./logitech-battery-uhid.nix
     ./kernel
   ];

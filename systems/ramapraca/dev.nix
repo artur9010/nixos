@@ -40,7 +40,7 @@ in
 
     ## mcps
     playwright-mcp
-    mcp-nixos
+    # mcp-nixos # broken: fastmcp-slim marked broken with mcp >= 2 (nixpkgs 2026-10-23)
 
     ## OTHER
     podman-compose # for `docker compose` compat

@@ -27,6 +27,7 @@
         {
           karton = pkgs.callPackage ./pkgs/karton { };
           ankerctl = pkgs.callPackage ./pkgs/ankerctl { };
+          teamclaude = pkgs.callPackage ./pkgs/teamclaude { };
         }
       );
 

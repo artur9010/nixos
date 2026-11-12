@@ -76,6 +76,7 @@ A private S3 substituter (`s3.motyka.pro`) is configured in `configuration.nix` 
 
 ## Important Notes
 - **DO NOT PUSH** to the repository unless explicitly told to by the user
+- **Keep this file updated**: when a change affects anything described here (layout, inputs, kernel workflow, commands, conventions), update AGENTS.md in the same change
 - Documentation is available locally:
   - NixOS manual: `/run/current-system/sw/share/doc/nixos/index.html`
   - Nix manual: `/run/current-system/sw/share/doc/nix/manual/index.html`
