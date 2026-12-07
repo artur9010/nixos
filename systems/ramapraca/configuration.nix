@@ -9,6 +9,7 @@
     ./vpn.nix
     ./powermanagement.nix
     ./desktop.nix
+    ./plasma-xdg-data-dirs
     ./shell.nix
     ./flatpak.nix
     ./locale.nix
@@ -52,12 +53,17 @@
       # USB4 DP tunnel (amdgpu "Failed to ack MST event", "enabling link failed: 15").
       # Force SST everywhere; single monitor still works via the dock's first DP output.
       "amdgpu.mst=0"
+      # Raise GTT (GPU-accessible system RAM) from the default ~50% of RAM to 20 GiB,
+      # so LM Studio/llama.cpp (Vulkan) can fully offload bigger models. Units: 4 KiB pages.
+      "ttm.pages_limit=5242880"
+      "ttm.page_pool_size=5242880"
     ];
     blacklistedKernelModules = [
       "hid_lg_g15" # breaks internal screen brightness control when external logitech z10 speakers are connected
     ];
     kernel.sysctl = {
       "kernel.core_pattern" = "/dev/null"; # disable coredumps
+      "vm.swappiness" = 30; # prefer dropping page cache over swapping out anon memory
     };
 
     initrd.luks.devices."luks-baccf639-6b86-41fe-8ec3-a2ecb815b6a1".device =
@@ -68,6 +74,9 @@
     hostName = "ramapraca";
     networkmanager.enable = true; # + wpa-supplicant that is already enabled in nixos-hardware framework module
   };
+
+  # Compressed swap in RAM, used before the disk swap partition (higher priority)
+  zramSwap.enable = true;
 
   # Thunderbolt
   services.hardware.bolt.enable = true;

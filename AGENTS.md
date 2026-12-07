@@ -50,6 +50,7 @@ NixOS flake configuration for a Framework 13 7040 AMD laptop. Single host: `rama
 - `systems/ramapraca/configuration.nix` – host entry point, imports the feature modules
 - `systems/ramapraca/*.nix` – feature modules (desktop, shell, gaming, dev, vpn, flatpak, powermanagement, locale, …)
 - `systems/ramapraca/kernel/` – custom trimmed kernel (see below)
+- `systems/ramapraca/plasma-xdg-data-dirs/` – overlay replacing `kdePackages.plasma-workspace` with a shim of the cached package (`shim.sh`): binary wrappers regenerated with one merged `XDG_DATA_DIRS` tree instead of ~80 entries (workaround for nixpkgs#126590, slow menus/popups). No recompile; remove once fixed upstream
 - `pkgs/<name>/default.nix` – custom packages, exposed via `flake.nix` `packages` and built with `pkgs.callPackage`
 - `extras/` – non-Nix dotfiles/configs (labwc, xfconf, userscripts)
 - `scripts/` – helper shell scripts

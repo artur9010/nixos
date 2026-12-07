@@ -51,6 +51,16 @@ in
     heimdall
   ];
 
+  # Allow LM Studio/llama.cpp to mlock models ("Keep model in memory")
+  security.pam.loginLimits = [
+    {
+      domain = "artur9010";
+      type = "-";
+      item = "memlock";
+      value = "unlimited";
+    }
+  ];
+
   virtualisation.podman = {
     enable = true;
     dockerCompat = true;

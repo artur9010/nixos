@@ -20,5 +20,5 @@
 
   # scx scheduler disabled - it's performance-focused and hurts battery life
   # ananicy-cpp handles process prioritization instead
-  services.scx.enable = false;
+  services.scx-loader.enable = false;
 }
