@@ -5,6 +5,10 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
+    aerothemeplasma-nix = {
+      url = "github:nyakase/aerothemeplasma-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -13,6 +17,7 @@
       nixpkgs,
       nixos-hardware,
       nix-flatpak,
+      aerothemeplasma-nix,
       ...
     }@inputs:
     let
@@ -38,6 +43,7 @@
           modules = [
             nixos-hardware.nixosModules.framework-13-7040-amd
             nix-flatpak.nixosModules.nix-flatpak
+            aerothemeplasma-nix.nixosModules.aerothemeplasma-nix
             ./systems/ramapraca/configuration.nix
           ];
         };

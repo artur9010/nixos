@@ -9,6 +9,7 @@
     ./vpn.nix
     ./powermanagement.nix
     ./desktop.nix
+    ./aerothemeplasma.nix
     ./plasma-xdg-data-dirs
     ./shell.nix
     ./flatpak.nix
